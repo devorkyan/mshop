@@ -3,11 +3,13 @@ import psycopg
 from fastapi import Depends, FastAPI
 from app.database import get_connection
 
+
 app = FastAPI(
     title="MShop API",
     description="Магазин смартфонов и ноутбуков.",
     version="0.0.1",
 )
+
 
 @app.get("/health", tags=["health"])
 def health() -> dict:
