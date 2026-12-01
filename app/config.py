@@ -1,6 +1,7 @@
 """Настройки приложения Mshop"""
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+
 class Settings(BaseSettings):
     """Параметры приложения, читаемые из окружения и файла ``.env``"""
 
