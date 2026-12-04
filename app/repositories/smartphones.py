@@ -26,7 +26,7 @@ def list_smartphones(
         params.append(max_price)
     if min_price is not None:
         query += " AND price >= %s"
-        params.append(max_price)
+        params.append(min_price)
     query += " ORDER BY id"
     return [dict(r) for r in conn.execute(query, params).fetchall()]
 
