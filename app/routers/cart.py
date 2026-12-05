@@ -10,7 +10,12 @@ from app.schemas.cart import CartItemAdd, CartItemUpdate, CartResponse
 router = APIRouter(prefix="/cart", tags=["cart"])
 
 
-def _check_product_and_stock(conn: psycopg.Connection, product_type: str, product_id: int, quantity: int) -> None:
+def _check_product_and_stock(
+        conn: psycopg.Connection,
+        product_type: str,
+        product_id: int,
+        quantity: int
+) -> None:
     product = (
         smartphones_repo.get_smartphone(conn, product_id)
         if product_type == "smartphone"
@@ -25,7 +30,10 @@ def _check_product_and_stock(conn: psycopg.Connection, product_type: str, produc
         )
 
 
-@router.get("", response_model=CartResponse)
+@router.get(
+    "",
+    response_model=CartResponse
+)
 def get_cart(
     current_user: dict = Depends(get_current_user),
     conn: psycopg.Connection = Depends(get_connection)
@@ -33,7 +41,11 @@ def get_cart(
     return cart_repo.get_cart_with_items(conn, current_user["id"])
 
 
-@router.post("/items", response_model=CartResponse, status_code=status.HTTP_201_CREATED)
+@router.post(
+    "/items",
+    response_model=CartResponse,
+    status_code=status.HTTP_201_CREATED
+)
 def add_cart_item(
     payload: CartItemAdd,
     current_user: dict = Depends(get_current_user),
@@ -49,7 +61,10 @@ def add_cart_item(
     )
 
 
-@router.patch("/items/{item_id}", response_model=CartResponse)
+@router.patch(
+    "/items/{item_id}",
+    response_model=CartResponse
+)
 def update_cart_item(
     item_id: int,
     payload: CartItemUpdate,
@@ -62,7 +77,10 @@ def update_cart_item(
     return cart
 
 
-@router.delete("/items/{item_id}", response_model=CartResponse)
+@router.delete(
+    "/items/{item_id}",
+    response_model=CartResponse
+)
 def delete_cart_item(
     item_id: int,
     current_user: dict = Depends(get_current_user),
@@ -74,7 +92,10 @@ def delete_cart_item(
     return cart
 
 
-@router.delete("", response_model=CartResponse)
+@router.delete(
+    "",
+    response_model=CartResponse
+)
 def clear_user_cart(
     current_user: dict = Depends(get_current_user),
     conn: psycopg.Connection = Depends(get_connection)
