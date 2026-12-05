@@ -15,6 +15,8 @@ from app.schemas.smartphones import (
 )
 
 router = APIRouter(prefix="/smartphones", tags=["smartphones"])
+
+
 @router.get("/smartphones", response_model=list[SmartphoneResponse])
 def list_smartphones(
         brand: str | None = Query(default=None),
@@ -43,7 +45,10 @@ def create_smartphone(
 ) -> dict:
     return smartphones_repo.create_smartphone(conn, payload.model_dump())
 
-@router.patch("/smartphones/{smartphone_id}")
+@router.patch(
+    "/smartphones/{smartphone_id}",
+    response_model=SmartphoneResponse
+)
 def update_smartphone(
         item_id: int,
         payload: SmartphoneUpdate,
