@@ -17,7 +17,7 @@ from app.schemas.laptops import (
 router = APIRouter(prefix="/laptops", tags=["laptops"])
 
 
-@router.get("/laptops", response_model=list[LaptopResponse])
+@router.get("", response_model=list[LaptopResponse])
 def get_laptops(
     brand: str | None = Query(default=None),
     min_ram: int | None = Query(default=None, gt=0),
@@ -28,7 +28,7 @@ def get_laptops(
     return laptops_repo.list_laptops(conn, brand=brand, min_ram=min_ram, min_price=min_price, max_price=max_price)
 
 
-@router.get("/laptops/{item_id}", response_model=LaptopResponse)
+@router.get("/{item_id}", response_model=LaptopResponse)
 def get_laptop(
     item_id: int,
     conn: psycopg.Connection = Depends(get_connection)
@@ -40,7 +40,7 @@ def get_laptop(
 
 
 @router.post(
-    "/laptops",
+    "",
     response_model=LaptopResponse,
     status_code=status.HTTP_201_CREATED
 )
@@ -52,7 +52,7 @@ def create_laptop(
 
 
 @router.patch(
-    "/laptops/{item_id}",
+    "/{item_id}",
     response_model=LaptopResponse
 )
 def update_laptop(
@@ -67,7 +67,7 @@ def update_laptop(
 
 
 @router.delete(
-    "/laptops/{item_id}",
+    "/{item_id}",
     status_code=status.HTTP_204_NO_CONTENT,
     dependencies=[Depends(require_admin)]
 )
