@@ -8,8 +8,15 @@ from app.schemas.auth import TokenResponse, UserLogin, UserRegister, UserRespons
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
-@router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
-def register(payload: UserRegister, conn: psycopg.Connection = Depends(get_connection)) -> dict:
+@router.post(
+    "/register",
+    response_model=UserResponse,
+    status_code=status.HTTP_201_CREATED
+)
+def register(
+        payload: UserRegister,
+        conn: psycopg.Connection = Depends(get_connection)
+) -> dict:
     if users_repo.get_by_email(conn, payload.email):
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -24,8 +31,14 @@ def register(payload: UserRegister, conn: psycopg.Connection = Depends(get_conne
     )
 
 
-@router.post("/login", response_model=TokenResponse)
-def login(payload: UserLogin, conn: psycopg.Connection = Depends(get_connection)) -> dict:
+@router.post(
+    "/login",
+    response_model=TokenResponse
+)
+def login(
+        payload: UserLogin,
+        conn: psycopg.Connection = Depends(get_connection)
+) -> dict:
     user_row = users_repo.get_by_email(conn, payload.email)
     if not user_row or not users_repo.verify_password(payload.password, user_row["password_hash"]):
         raise HTTPException(
