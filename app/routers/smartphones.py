@@ -1,6 +1,4 @@
 from decimal import Decimal
-
-import fastapi
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 import psycopg
@@ -17,7 +15,7 @@ from app.schemas.smartphones import (
 
 router = APIRouter(prefix="/smartphones", tags=["smartphones"])
 @router.get("/smartphones", response_model=list[SmartphoneResponse])
-def get_smartphones(
+def list_smartphones(
         brand: str | None = Query(default=None),
         os: str | None = Query(default=None),
         max_price: Decimal | None = Query(default=None),
@@ -42,7 +40,7 @@ def create_smartphone(
         payload: SmartphoneCreate,
         conn: psycopg.Connection = Depends(get_connection)
 ) -> dict:
-    return smartphones_repo.create_smartphone(conn, payload)
+    return smartphones_repo.create_smartphone(conn, payload.model_dump())
 
 @router.patch("/smartphones/{smartphone_id}")
 def update_smartphone(
@@ -50,12 +48,16 @@ def update_smartphone(
         payload: SmartphoneUpdate,
         conn: psycopg.Connection = Depends(get_connection)
 ) -> dict:
-    item = smartphones_repo.update_smartphone(conn, item_id, payload)
+    item = smartphones_repo.update_smartphone(conn, item_id, payload.model_dump(exclude_unset=True))
     if not item:
         raise HTTPException(status_code=404, detail="Смартфон не найден")
     return item
 
-@router.delete("/smartphones/{smartphone_id}")
+@router.delete(
+    "/smartphones/{smartphone_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    dependencies=[Depends(require_admin)]
+)
 def delete_smartphone(
         item_id: int,
         conn: psycopg.Connection = Depends(get_connection)
