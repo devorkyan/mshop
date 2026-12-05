@@ -7,6 +7,7 @@ def list_laptops(
     conn: psycopg.Connection,
     brand: str | None = None,
     min_ram: int | None = None,
+    min_price: Decimal | None = None,
     max_price: Decimal | None = None,
 ) -> list[dict]:
     query = """
@@ -21,6 +22,9 @@ def list_laptops(
     if min_ram is not None:
         query += " AND ram_gb >= %s"
         params.append(min_ram)
+    if min_price is not None:
+        query += " AND price >= %s"
+        params.append(min_price)
     if max_price is not None:
         query += " AND price <= %s"
         params.append(max_price)
