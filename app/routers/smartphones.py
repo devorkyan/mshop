@@ -1,3 +1,4 @@
+"""Эндпоинты для работы со смартфонами."""
 from decimal import Decimal
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 

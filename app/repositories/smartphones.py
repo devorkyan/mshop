@@ -1,3 +1,4 @@
+"""Репозиторий смартфонов."""
 from decimal import Decimal
 import psycopg
 

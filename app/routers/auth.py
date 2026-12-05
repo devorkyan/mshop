@@ -1,4 +1,4 @@
-"""Зависимости роутеров (текущий пользователь и проверка прав)."""
+"""Проверка прав и текущего пользователя."""
 from fastapi import Depends, Header, HTTPException, status
 import psycopg
 from app.database import get_connection
