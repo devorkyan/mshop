@@ -36,7 +36,7 @@ def _check_product_and_stock(
 )
 def get_cart(
     current_user: dict = Depends(get_current_user),
-    conn: psycopg.Connection = Depends(get_connection)
+    conn: psycopg.Connection = Depends(get_connection, scope="function"
 ) -> dict:
     return cart_repo.get_cart_with_items(conn, current_user["id"])
 
@@ -49,7 +49,7 @@ def get_cart(
 def add_cart_item(
     payload: CartItemAdd,
     current_user: dict = Depends(get_current_user),
-    conn: psycopg.Connection = Depends(get_connection)
+    conn: psycopg.Connection = Depends(get_connection, scope="function"
 ) -> dict:
     _check_product_and_stock(conn, payload.product_type, payload.product_id, payload.quantity)
     return cart_repo.add_item(
@@ -69,7 +69,7 @@ def update_cart_item(
     item_id: int,
     payload: CartItemUpdate,
     current_user: dict = Depends(get_current_user),
-    conn: psycopg.Connection = Depends(get_connection)
+    conn: psycopg.Connection = Depends(get_connection, scope="function"
 ) -> dict:
     cart = cart_repo.update_item_quantity(conn, current_user["id"], item_id, payload.quantity)
     if cart is None:
@@ -84,7 +84,7 @@ def update_cart_item(
 def delete_cart_item(
     item_id: int,
     current_user: dict = Depends(get_current_user),
-    conn: psycopg.Connection = Depends(get_connection)
+    conn: psycopg.Connection = Depends(get_connection, scope="function"
 ) -> dict:
     cart = cart_repo.remove_item(conn, current_user["id"], item_id)
     if cart is None:
@@ -98,6 +98,6 @@ def delete_cart_item(
 )
 def clear_user_cart(
     current_user: dict = Depends(get_current_user),
-    conn: psycopg.Connection = Depends(get_connection)
+    conn: psycopg.Connection = Depends(get_connection, scope="function"
 ) -> dict:
     return cart_repo.clear_cart(conn, current_user["id"])

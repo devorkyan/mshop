@@ -24,7 +24,7 @@ def health() -> dict:
 
 
 @app.get("/health/db", tags=["health"])
-def health_db(conn: psycopg.Connection = Depends(get_connection)) -> dict:
+def health_db(conn: psycopg.Connection = Depends(get_connection, scope="function") -> dict:
     """Проверяет, что приложение может подключиться к PostgreSQL."""
     conn.execute("SELECT 1")
     return {"status": "ok", "database": "connected"}

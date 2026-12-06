@@ -15,7 +15,7 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 )
 def register(
         payload: UserRegister,
-        conn: psycopg.Connection = Depends(get_connection)
+        conn: psycopg.Connection = Depends(get_connection, scope="function"
 ) -> dict:
     if users_repo.get_by_email(conn, payload.email):
         raise HTTPException(
@@ -37,7 +37,7 @@ def register(
 )
 def login(
         payload: UserLogin,
-        conn: psycopg.Connection = Depends(get_connection)
+        conn: psycopg.Connection = Depends(get_connection, scope="function"
 ) -> dict:
     user_row = users_repo.get_by_email(conn, payload.email)
     if not user_row or not users_repo.verify_password(payload.password, user_row["password_hash"]):

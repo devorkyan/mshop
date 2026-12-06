@@ -23,7 +23,7 @@ def get_laptops(
     min_ram: int | None = Query(default=None, gt=0),
     min_price: Decimal | None = Query(default=None, gt=0),
     max_price: Decimal | None = Query(default=None, gt=0),
-    conn: psycopg.Connection = Depends(get_connection)
+    conn: psycopg.Connection = Depends(get_connection, scope="function"
 ) -> list[dict]:
     return laptops_repo.list_laptops(conn, brand=brand, min_ram=min_ram, min_price=min_price, max_price=max_price)
 
@@ -31,7 +31,7 @@ def get_laptops(
 @router.get("/{laptop_id}", response_model=LaptopResponse)
 def get_laptop(
     laptop_id: int,
-    conn: psycopg.Connection = Depends(get_connection)
+    conn: psycopg.Connection = Depends(get_connection, scope="function"
 ) -> dict:
     laptop = laptops_repo.get_laptop(conn, laptop_id)
     if not laptop:
@@ -46,7 +46,7 @@ def get_laptop(
 )
 def create_laptop(
     payload: LaptopCreate,
-    conn: psycopg.Connection = Depends(get_connection)
+    conn: psycopg.Connection = Depends(get_connection, scope="function"
 ) -> dict:
     return laptops_repo.create_laptop(conn, payload.model_dump())
 
@@ -58,7 +58,7 @@ def create_laptop(
 def update_laptop(
     laptop_id: int,
     payload: LaptopUpdate,
-    conn: psycopg.Connection = Depends(get_connection)
+    conn: psycopg.Connection = Depends(get_connection, scope="function"
 ) -> dict:
     updated = laptops_repo.update_laptop(conn, laptop_id, payload.model_dump(exclude_unset=True))
     if not updated:
@@ -73,7 +73,7 @@ def update_laptop(
 )
 def delete_laptop(
     laptop_id: int,
-    conn: psycopg.Connection = Depends(get_connection)
+    conn: psycopg.Connection = Depends(get_connection, scope="function"
 ) -> None:
     try:
         deleted = laptops_repo.delete_laptop(conn, laptop_id)
