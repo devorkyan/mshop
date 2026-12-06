@@ -28,15 +28,15 @@ def get_laptops(
     return laptops_repo.list_laptops(conn, brand=brand, min_ram=min_ram, min_price=min_price, max_price=max_price)
 
 
-@router.get("/{item_id}", response_model=LaptopResponse)
+@router.get("/{laptop_id}", response_model=LaptopResponse)
 def get_laptop(
-    item_id: int,
+    laptop_id: int,
     conn: psycopg.Connection = Depends(get_connection)
 ) -> dict:
-    item = laptops_repo.get_laptop(conn, item_id)
-    if not item:
+    laptop = laptops_repo.get_laptop(conn, laptop_id)
+    if not laptop:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Ноутбук не найден")
-    return item
+    return laptop
 
 
 @router.post(
@@ -52,31 +52,31 @@ def create_laptop(
 
 
 @router.patch(
-    "/{item_id}",
+    "/{laptop_id}",
     response_model=LaptopResponse
 )
 def update_laptop(
-    item_id: int,
+    laptop_id: int,
     payload: LaptopUpdate,
     conn: psycopg.Connection = Depends(get_connection)
 ) -> dict:
-    updated = laptops_repo.update_laptop(conn, item_id, payload.model_dump(exclude_unset=True))
+    updated = laptops_repo.update_laptop(conn, laptop_id, payload.model_dump(exclude_unset=True))
     if not updated:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Ноутбук не найден")
     return updated
 
 
 @router.delete(
-    "/{item_id}",
+    "/{laptop_id}",
     status_code=status.HTTP_204_NO_CONTENT,
     dependencies=[Depends(require_admin)]
 )
 def delete_laptop(
-    item_id: int,
+    laptop_id: int,
     conn: psycopg.Connection = Depends(get_connection)
 ) -> None:
     try:
-        deleted = laptops_repo.delete_laptop(conn, item_id)
+        deleted = laptops_repo.delete_laptop(conn, laptop_id)
     except ForeignKeyViolation as exc:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,

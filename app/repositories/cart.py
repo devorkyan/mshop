@@ -109,7 +109,7 @@ def add_item(
 def update_item_quantity(
     conn: psycopg.Connection,
     user_id: int,
-    item_id: int,
+    product_id: int,
     quantity: int,
 ) -> dict | None:
     cart = get_or_create_cart(conn, user_id)
@@ -120,19 +120,20 @@ def update_item_quantity(
         WHERE id = %s AND cart_id = %s
         RETURNING id
         """,
-        (quantity, item_id, cart["id"]),
+        (quantity, product_id, cart["id"]),
     ).fetchone()
     if not row:
         return None
     return get_cart_with_items(conn, user_id)
 
 
-def remove_item(conn: psycopg.Connection, user_id: int, item_id: int) -> dict | None:
+def remove_item(conn: psycopg.Connection, user_id: int, product_id: int) -> dict | None:
     cart = get_or_create_cart(conn, user_id)
     cur = conn.execute(
         "DELETE FROM cart_items WHERE id = %s AND cart_id = %s",
-        (item_id, cart["id"]),
+        (product_id, cart["id"]),
     )
+    if cur.rowcount == 0:
     if cur.rowcount == 0:
         return None
     return get_cart_with_items(conn, user_id)

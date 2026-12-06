@@ -31,13 +31,13 @@ def list_smartphones(
     query += " ORDER BY id"
     return [dict(r) for r in conn.execute(query, params).fetchall()]
 
-def get_smartphone(conn: psycopg.Connection, item_id: int) -> dict | None:
+def get_smartphone(conn: psycopg.Connection, smartphone_id: int) -> dict | None:
     row = conn.execute(
         """
         SELECT id, brand, model, price, stock, os, ram_gb, storage_gb, screen_inches, color, created_at
         FROM smartphones WHERE id = %s
         """,
-        (item_id,)
+        (smartphone_id,)
     ).fetchone()
     return dict(row) if row else None
 
@@ -52,11 +52,11 @@ def create_smartphone(conn: psycopg.Connection, data: dict) -> dict:
     ).fetchone()
     return dict(row)
 
-def update_smartphone(conn: psycopg.Connection, item_id: int, fields: dict) -> dict | None:
+def update_smartphone(conn: psycopg.Connection, smartphone_id: int, fields: dict) -> dict | None:
     if not fields:
-        return get_smartphone(conn, item_id)
+        return get_smartphone(conn, smartphone_id)
     assignments = ", ".join(f"{k} = %s" for k in fields)
-    values = list(fields.values()) + [item_id]
+    values = list(fields.values()) + [smartphone_id]
     row = conn.execute(
         f"""
         UPDATE smartphones

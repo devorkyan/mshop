@@ -32,13 +32,13 @@ def list_laptops(
     return [dict(r) for r in conn.execute(query, params).fetchall()]
 
 
-def get_laptop(conn: psycopg.Connection, item_id: int) -> dict | None:
+def get_laptop(conn: psycopg.Connection, laptop_id: int) -> dict | None:
     row = conn.execute(
         """
         SELECT id, brand, model, price, stock, cpu, gpu, ram_gb, storage_gb, screen_inches, created_at
         FROM laptops WHERE id = %s
         """,
-        (item_id,),
+        (laptop_id,),
     ).fetchone()
     return dict(row) if row else None
 
