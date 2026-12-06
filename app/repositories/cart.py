@@ -134,7 +134,6 @@ def remove_item(conn: psycopg.Connection, user_id: int, product_id: int) -> dict
         (product_id, cart["id"]),
     )
     if cur.rowcount == 0:
-    if cur.rowcount == 0:
         return None
     return get_cart_with_items(conn, user_id)
 
