@@ -7,7 +7,7 @@ from app.repositories import users as users_repo
 
 def get_current_user(
     x_user_id: int | None = Header(default=None, alias="X-User-Id"),
-    conn: psycopg.Connection = Depends(get_connection, scope="function",
+    conn: psycopg.Connection = Depends(get_connection, scope="function"),
 ) -> dict:
     if x_user_id is None:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="В запросе отсутствует заголовок X-User-Id")

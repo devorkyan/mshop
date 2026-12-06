@@ -26,7 +26,7 @@ def list_smartphones(
         os: str | None = Query(default=None),
         min_price: Decimal | None = Query(default=None),
         max_price: Decimal | None = Query(default=None),
-        conn: psycopg.Connection = Depends(get_connection, scope="function"
+        conn: psycopg.Connection = Depends(get_connection, scope="function")
 ) -> list[dict]:
     return smartphones_repo.list_smartphones(conn, brand=brand, os_name=os, min_price=min_price, max_price=max_price)
 
@@ -36,7 +36,7 @@ def list_smartphones(
 )
 def get_smartphone(
         smartphone_id: int,
-        conn: psycopg.Connection = Depends(get_connection, scope="function"
+        conn: psycopg.Connection = Depends(get_connection, scope="function")
 ) -> dict:
     smartphone = smartphones_repo.get_smartphone(conn, smartphone_id)
     if not smartphone:
@@ -49,7 +49,7 @@ def get_smartphone(
 )
 def create_smartphone(
         payload: SmartphoneCreate,
-        conn: psycopg.Connection = Depends(get_connection, scope="function"
+        conn: psycopg.Connection = Depends(get_connection, scope="function")
 ) -> dict:
     return smartphones_repo.create_smartphone(conn, payload.model_dump())
 
@@ -60,7 +60,7 @@ def create_smartphone(
 def update_smartphone(
         smartphone_id: int,
         payload: SmartphoneUpdate,
-        conn: psycopg.Connection = Depends(get_connection, scope="function"
+        conn: psycopg.Connection = Depends(get_connection, scope="function")
 ) -> dict:
     smartphone = smartphones_repo.update_smartphone(conn, smartphone_id, payload.model_dump(exclude_unset=True))
     if not smartphone:
@@ -74,7 +74,7 @@ def update_smartphone(
 )
 def delete_smartphone(
         smartphone_id: int,
-        conn: psycopg.Connection = Depends(get_connection, scope="function"
+        conn: psycopg.Connection = Depends(get_connection, scope="function")
 ) -> None:
     try:
         deleted_item = smartphones_repo.delete_smartphone(conn, smartphone_id)
