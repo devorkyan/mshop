@@ -1,4 +1,9 @@
--- Заполнение таблицы смартфонов (цены в рублях)
+-- Тестовые пользователи
+INSERT INTO users (email, password_hash, full_name, role) VALUES
+    ('admin@mshop.local', 'be7e4cab35042ba940e6c8042325bdb4$9f5f9de1c17b6b990f5eba696d991eeec5ab7b15c7f4b72b06f928828fa24b23', 'Demo Admin', 'admin'),
+    ('user@mshop.local',  '4215c999ee71b3a78b91025eb935723c$6b17bbc629dbb33e17f6a43cff010ad0e7fa9f49a67f72981ec626102a13d6a9', 'Demo User',  'user');
+
+-- Заполнение таблицы смартфонов
 INSERT INTO smartphones (brand, model, price, stock, os, ram_gb, storage_gb, screen_inches, color) VALUES
     ('Apple',    'iPhone 15',          74990.00, 25, 'iOS',     6,  128, 6.1, 'Black'),
     ('Apple',    'iPhone 15 Pro',     104990.00, 15, 'iOS',     8,  256, 6.1, 'Natural Titanium'),
@@ -11,7 +16,7 @@ INSERT INTO smartphones (brand, model, price, stock, os, ram_gb, storage_gb, scr
     ('Google',   'Pixel 9 Pro',        94990.00, 14, 'Android', 16, 256, 6.3, 'Hazel'),
     ('OnePlus',  '12R',                49990.00, 22, 'Android', 16, 256, 6.8, 'Iron Gray');
 
--- Заполнение таблицы ноутбуков (цены в рублях, полные названия процессоров)
+-- Заполнение таблицы ноутбуков
 INSERT INTO laptops (brand, model, price, stock, cpu, gpu, ram_gb, storage_gb, screen_inches) VALUES
     ('Apple',  'MacBook Air 13 M3',     114990.00, 20, 'Apple M3 (8-core CPU)',              'Apple M3 8-core GPU',         8,  256, 13.6),
     ('Apple',  'MacBook Air 15 M3',     139990.00, 14, 'Apple M3 (8-core CPU)',              'Apple M3 10-core GPU',       16,  512, 15.3),
